@@ -20,7 +20,7 @@ namespace My\Foo;
 
 class FooCollection extends \Ramsey\Collection\AbstractCollection
 {
-    public function getType()
+    public function getType(): string
     {
         return 'My\\Foo';
     }
