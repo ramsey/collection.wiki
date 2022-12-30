@@ -58,3 +58,27 @@ $foos = [
 
 $fooCollection = new \My\Foo\FooCollection($foos);
 ```
+
+### Typed collection with generics support
+Additionally, you can define the type your collection contains via generics annotations:
+
+``` php
+namespace My\Foo;
+
+/**
+ * @extends \Ramsey\Collection\AbstractCollection<My\Foo>
+ *
+ * @implements \IteratorAggregate<My\Foo>
+ */
+class FooCollection extends \Ramsey\Collection\AbstractCollection
+{
+    public function getType(): string
+    {
+        return 'My\\Foo';
+    }
+}
+```
+
+The @extends annotation allows tools like PhpStorm or PHPStan to understand which type your collection contains, and therefore allows for better static code analysis and code completion.
+
+Due to some bug in PhpStorm currently it is also required to add the @implements annotation to allow type support for e.g. foreach loops. See https://github.com/ramsey/collection/issues/83
