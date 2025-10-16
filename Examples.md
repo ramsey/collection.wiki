@@ -67,8 +67,6 @@ namespace My\Foo;
 
 /**
  * @extends \Ramsey\Collection\AbstractCollection<My\Foo>
- *
- * @implements \IteratorAggregate<My\Foo>
  */
 class FooCollection extends \Ramsey\Collection\AbstractCollection
 {
@@ -80,5 +78,3 @@ class FooCollection extends \Ramsey\Collection\AbstractCollection
 ```
 
 The @extends annotation allows tools like PhpStorm or PHPStan to understand which type your collection contains, and therefore allows for better static code analysis and code completion.
-
-Due to some bug in PhpStorm currently it is also required to add the @implements annotation to allow type support for e.g. foreach loops. See https://github.com/ramsey/collection/issues/83
